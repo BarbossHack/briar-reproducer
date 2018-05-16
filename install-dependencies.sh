@@ -4,6 +4,8 @@ set -x
 
 apt-get install -y --no-install-recommends \
 	git \
-	default-jdk-headless \
 	unzip \
 	wget
+
+apt-get install -y --no-install-recommends -t jessie-backports \
+	openjdk-8-jdk-headless
