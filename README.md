@@ -58,14 +58,9 @@ you can use it for faster verification.
 If not, you can skip to the next section to build the image yourself.
 Then you are just trusting the official `debian:stable` which is out of our control.
 
-To use our image without building it yourself,
-you can just pull it from Gilab.com's docker registry:
+To use our image without building it yourself, you can just pull it from Docker Hub:
 
-    docker pull registry.gitlab.com/grote/briar-reproducer:latest
-
-Tag it with our canonical name:
-
-    docker tag registry.gitlab.com/grote/briar-reproducer:latest briar-reproducer:latest
+    docker pull briar/reproducer:latest
 
 Now you can skip the next section and move to *Run the verification*.
 
@@ -77,13 +72,13 @@ Check out the source repository:
 
 Build our Docker image:
 
-    docker build -t briar-reproducer briar-reproducer
+    docker build -t briar/reproducer briar-reproducer
 
 ### Run the verification
 
 To verify a specific version of Briar, run
 
-    docker run briar-reproducer:latest ./reproduce.py [tag]
+    docker run briar/reproducer:latest ./reproduce.py [tag]
 
 Where `[tag]` is the git tag (source code snapshot) that identifies the version
 you want to test, for example `release-1.0.1`.

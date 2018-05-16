@@ -25,7 +25,7 @@ def main():
     subprocess.check_call(['wget', '--no-verbose', url, '-O', reference_apk])
 
     # build the app
-    repo_call(["./gradlew", GRADLE_TASK])
+    repo_call(["./gradlew", "--no-daemon", GRADLE_TASK])
 
     # check if both APKs match
     apk = os.path.join(REPO_DIR, APK_PATH)
