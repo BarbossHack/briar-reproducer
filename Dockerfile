@@ -1,4 +1,4 @@
-FROM debian:stable
+FROM debian:stretch
 
 ENV LANG=C.UTF-8
 ENV DEBIAN_FRONTEND=noninteractive
