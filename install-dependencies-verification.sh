@@ -9,7 +9,7 @@ apt-get install -y --no-install-recommends \
 	libmagic1
 
 # Install latest diffoscope (version in Debian stable is outdated)
-pip3 install diffoscope
+pip3 install diffoscope==83
 
 # Install latest apktool for verification debugging
 wget --no-verbose https://bitbucket.org/iBotPeaches/apktool/downloads/apktool_2.3.3.jar -O /opt/apktool.jar

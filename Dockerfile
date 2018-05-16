@@ -1,4 +1,4 @@
-FROM debian:stretch
+FROM debian:jessie-backports
 
 ENV LANG=C.UTF-8
 ENV DEBIAN_FRONTEND=noninteractive
