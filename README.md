@@ -55,14 +55,10 @@ and continue once it is installed.
 
 If you trust that our pre-built Docker image was build exactly from *its* source,
 you can use it for faster verification.
-If not, you can skip to the next section to build the image yourself.
-Then you are just trusting the official `debian:stable` which is out of our control.
+If not, you can read the next section to learn how to build the image yourself.
+Then you are only trusting the official `debian:stable` which is out of our control.
 
-To use our image without building it yourself, you can just pull it from Docker Hub:
-
-    docker pull briar/reproducer:latest
-
-Now you can skip the next section and move to *Run the verification*.
+Otherwise, you can skip the next section and move directly to *Run the verification*.
 
 ### Building your own image
 
