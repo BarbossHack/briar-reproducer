@@ -29,7 +29,7 @@ test_success:
 test_failure:
   stage: test
   script:
-    - ! docker run ${TEST_IMAGE} ./reproduce.py release-1.0.3
+    - ! docker run ${TEST_IMAGE} ./reproduce.py release-1.0.3 && echo "Failed as expected"
 
 release:
   stage: release

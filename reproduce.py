@@ -31,6 +31,9 @@ def main():
     apk = os.path.join(REPO_DIR, APK_PATH)
     if subprocess.call(['./verify-apk.py', reference_apk, apk]) == 0:
         print("Version '%s' was built reproducible! :)" % tag)
+        sys.exit(0)
+    else:
+        sys.exit(1)
 
 
 def prepare_repo(tag):
