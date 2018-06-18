@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 
 import os
-import subprocess
+from subprocess import call, check_call, check_output
 import sys
 
 REPO_DIR = "briar"
 REFERENCE_URL = 'https://briarproject.org/apk/briar-%s.apk'
 GRADLE_TASK = "briar-android:assembleRelease"
 APK_PATH = "briar-android/build/outputs/apk/release/briar-android-release-unsigned.apk"
+BUILD_DIR = "briar-build"
 
 
 def main():
@@ -22,14 +23,19 @@ def main():
     version = tag.split('-')[1]
     url = REFERENCE_URL % version
     reference_apk = "briar-%s.apk" % version
-    subprocess.check_call(['wget', '--no-verbose', url, '-O', reference_apk])
+    check_call(['wget', '--no-verbose', url, '-O', reference_apk])
+
+    # use deterministic file system for building the app
+    if not os.path.exists(BUILD_DIR):
+        os.makedirs(BUILD_DIR)
+    check_call(['disorderfs', '--sort-dirents=yes', '--reverse-dirents=no', REPO_DIR, BUILD_DIR])
 
     # build the app
-    repo_call(["./gradlew", "--no-daemon", GRADLE_TASK])
+    check_call(["./gradlew", "--no-daemon", GRADLE_TASK], cwd=BUILD_DIR)
 
     # check if both APKs match
-    apk = os.path.join(REPO_DIR, APK_PATH)
-    if subprocess.call(['./verify-apk.py', reference_apk, apk]) == 0:
+    apk = os.path.join(BUILD_DIR, APK_PATH)
+    if call(['./verify-apk.py', reference_apk, apk]) == 0:
         print("Version '%s' was built reproducible! :)" % tag)
         sys.exit(0)
     else:
@@ -44,7 +50,7 @@ def prepare_repo(tag):
         repo_call(['git', 'checkout', '-f', 'master'])
     else:
         # clone repo
-        subprocess.check_call(['git', 'clone', os.environ.get("REPO_URL"), REPO_DIR])
+        check_call(['git', 'clone', os.environ.get("REPO_URL"), REPO_DIR])
 
     # undo all changes
     repo_call(['git', 'reset', '--hard'])
@@ -54,7 +60,7 @@ def prepare_repo(tag):
 
     # use latest tag if none given
     if tag is None:
-        result = subprocess.check_output(['git', 'describe', '--abbrev=0', '--tags'], cwd=REPO_DIR)
+        result = check_output(['git', 'describe', '--abbrev=0', '--tags'], cwd=REPO_DIR)
         tag = result.decode().rstrip()  # strip away line-break
 
     # checkout tag
@@ -65,7 +71,7 @@ def prepare_repo(tag):
 
 
 def repo_call(command):
-    subprocess.check_call(command, cwd=REPO_DIR)
+    check_call(command, cwd=REPO_DIR)
 
 
 def fail(msg=""):

@@ -72,12 +72,22 @@ Build our Docker image:
 
 ### Run the verification
 
+Currently, the verification needs `disorderfs` as a deterministic file-system.
+Therefore, please make sure that `fuse` is installed on your host system.
+
+    apt install fuse
+
 To verify a specific version of Briar, run
 
-    docker run briar/reproducer:latest ./reproduce.py [tag]
+    docker run --cap-add SYS_ADMIN --device /dev/fuse briar/reproducer:latest ./reproduce.py [tag]
 
 Where `[tag]` is the git tag (source code snapshot) that identifies the version
 you want to test, for example `release-1.0.1`.
 
 You can find a list of tags in Briar's
 [source code repository](https://code.briarproject.org/akwizgran/briar/tags).
+
+The `SYS_ADMIN` capability and the `fuse` device are required,
+so the container can build the app inside a `disorderfs`.
+We hope to be able to drop this requirement
+once this [upstream issue](https://issuetracker.google.com/issues/110237303) is fixed.

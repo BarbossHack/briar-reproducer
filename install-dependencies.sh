@@ -5,5 +5,7 @@ set -x
 apt-get install -y --no-install-recommends \
 	git \
 	default-jdk-headless \
+	fuse \
+	disorderfs \
 	unzip \
 	wget
