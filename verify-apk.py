@@ -53,6 +53,9 @@ def repack_apk(zip_file, new_zip_file):
                 if APK_SIG_FILE.match(info.filename):
                     continue  # ignore signatures
                 info.extra = b''  # reset file metadata
+                # reset zip versions that keep changing
+                info.create_version = 0
+                info.extract_version = 0
                 # add file to new zip
                 tmp.writestr(info, f.read(info.filename))
 
