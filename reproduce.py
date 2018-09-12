@@ -9,6 +9,7 @@ REFERENCE_URL = 'https://briarproject.org/apk/briar-%s.apk'
 GRADLE_TASK = "briar-android:assembleRelease"
 APK_PATH = "briar-android/build/outputs/apk/official/release/" + \
            "briar-android-official-release-unsigned.apk"
+OLD_APK_PATH = "briar-android/build/outputs/apk/release/briar-android-release-unsigned.apk"
 BUILD_DIR = "briar-build"
 
 
@@ -35,7 +36,7 @@ def main():
     check_call(["./gradlew", "--no-daemon", GRADLE_TASK], cwd=BUILD_DIR)
 
     # check if both APKs match
-    apk = os.path.join(BUILD_DIR, APK_PATH)
+    apk = os.path.join(BUILD_DIR, APK_PATH if version >= "1.1.0" else OLD_APK_PATH)
     if call(['./verify-apk.py', reference_apk, apk]) == 0:
         print("Version '%s' was built reproducible! :)" % tag)
         sys.exit(0)
