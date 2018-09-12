@@ -12,6 +12,7 @@ stages:
 variables:
   TEST_IMAGE: briar/reproducer:${CI_BUILD_REF_NAME}
   RELEASE_IMAGE: briar/reproducer:latest
+  TAG_IMAGE: briar/reproducer:${RELEASE_TAG}
 
 before_script:
   - echo ${DOCKER_HUB_PASS} | docker login -u ${DOCKER_HUB_USER} --password-stdin
@@ -29,14 +30,14 @@ test_success:
   script:
   # Consider adding the cap and the device directly to the CI config
   # https://docs.gitlab.com/runner/configuration/advanced-configuration.html#the-runners-docker-section
-    - docker run --cap-add SYS_ADMIN --device /dev/fuse ${TEST_IMAGE} ./reproduce.py release-1.0.1
+    - docker run --cap-add SYS_ADMIN --device /dev/fuse ${TEST_IMAGE} ./reproduce.py release-1.1.0
   except:
     - triggers
 
 test_failure:
   stage: test
   script:
-    - if docker run --cap-add SYS_ADMIN --device /dev/fuse ${TEST_IMAGE} ./reproduce.py release-1.0.3; then exit 1; else exit 0; fi
+    - if docker run --cap-add SYS_ADMIN --device /dev/fuse ${TEST_IMAGE} ./reproduce.py release-1.0.13; then exit 1; else exit 0; fi
   except:
     - triggers
 
@@ -56,7 +57,7 @@ check:
   stage: check
   script:
     - docker run --cap-add SYS_ADMIN --device /dev/fuse ${RELEASE_IMAGE} ./reproduce.py ${RELEASE_TAG}
-    - docker tag ${RELEASE_IMAGE} ${RELEASE_TAG}
-    - docker push ${RELEASE_TAG}
+    - docker tag ${RELEASE_IMAGE} ${TAG_IMAGE}
+    - docker push ${TAG_IMAGE}
   only:
     - triggers
