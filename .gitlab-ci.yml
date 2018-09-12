@@ -56,6 +56,7 @@ check:
   stage: check
   script:
     - docker run --cap-add SYS_ADMIN --device /dev/fuse ${RELEASE_IMAGE} ./reproduce.py ${RELEASE_TAG}
+    - docker tag ${RELEASE_IMAGE} ${RELEASE_TAG}
+    - docker push ${RELEASE_TAG}
   only:
     - triggers
-
