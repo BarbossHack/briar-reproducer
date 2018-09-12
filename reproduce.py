@@ -7,7 +7,8 @@ import sys
 REPO_DIR = "briar"
 REFERENCE_URL = 'https://briarproject.org/apk/briar-%s.apk'
 GRADLE_TASK = "briar-android:assembleRelease"
-APK_PATH = "briar-android/build/outputs/apk/release/briar-android-release-unsigned.apk"
+APK_PATH = "briar-android/build/outputs/apk/official/release/" + \
+           "briar-android-official-release-unsigned.apk"
 BUILD_DIR = "briar-build"
 
 
