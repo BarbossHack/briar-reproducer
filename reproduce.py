@@ -40,7 +40,10 @@ def main():
     # check if both APKs match
     apk = os.path.join(BUILD_DIR, APK_PATH if version >= "1.1.0" else OLD_APK_PATH)
 
+    print(os.path.abspath(apk))
     check_call(["sha256sum", apk])
+    print(os.path.abspath(os.path.join(REPO_DIR, APK_PATH)))
+    check_call(["sha256sum", os.path.abspath(os.path.join(REPO_DIR, APK_PATH))])
 
     if call(['./verify-apk.py', reference_apk, apk]) == 0:
         print("Version '%s' was built reproducible! :)" % tag)
