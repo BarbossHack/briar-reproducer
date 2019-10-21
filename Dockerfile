@@ -3,7 +3,7 @@ FROM debian:stretch
 ENV LANG=C.UTF-8
 ENV DEBIAN_FRONTEND=noninteractive
 ENV ANDROID_HOME=/opt/android-sdk
-ENV REPO_URL=https://code.briarproject.org/akwizgran/briar.git
+ENV REPO_URL=https://code.briarproject.org/briar/briar.git
 
 WORKDIR /opt/briar-reproducer
 

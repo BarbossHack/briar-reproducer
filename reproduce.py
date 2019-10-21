@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 
 import os
-from subprocess import call, check_call, check_output
 import sys
+from subprocess import call, check_call, check_output
 
 REPO_DIR = "briar"
 REFERENCE_URL = 'https://briarproject.org/apk/briar-%s.apk'
@@ -82,4 +82,4 @@ def fail(msg=""):
 
 
 if __name__ == "__main__":
-        main()
+    main()
