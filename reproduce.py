@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 
 import os
-from subprocess import call, check_call, check_output
 import sys
+from subprocess import call, check_call, check_output
 
 REPO_DIR = "briar"
 REFERENCE_URL = 'https://briarproject.org/apk/briar-%s.apk'
@@ -27,10 +27,10 @@ def main():
     reference_apk = "briar-%s.apk" % version
     check_call(['wget', '--no-verbose', url, '-O', reference_apk])
 
-    # use deterministic file system for building the app
+    # use non-deterministic file system for building the app to detect issues
     if not os.path.exists(BUILD_DIR):
         os.makedirs(BUILD_DIR)
-    check_call(['disorderfs', '--sort-dirents=yes', '--reverse-dirents=no', REPO_DIR, BUILD_DIR])
+    check_call(['disorderfs', '--shuffle-dirents=yes', REPO_DIR, BUILD_DIR])
 
     # build the app
     check_call(["./gradlew", "--no-daemon", GRADLE_TASK], cwd=BUILD_DIR)
@@ -82,4 +82,4 @@ def fail(msg=""):
 
 
 if __name__ == "__main__":
-        main()
+    main()

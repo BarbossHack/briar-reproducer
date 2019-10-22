@@ -88,6 +88,12 @@ You can find a list of tags in Briar's
 [source code repository](https://code.briarproject.org/akwizgran/briar/tags).
 
 The `SYS_ADMIN` capability and the `fuse` device are required,
-so the container can build the app inside a `disorderfs`.
-We hope to be able to drop this requirement
-once this [upstream issue](https://issuetracker.google.com/issues/110237303) is fixed.
+so the container can build the app inside a `disorderfs` which shuffles the filesystem.
+
+## Historical Changes
+
+* Before version `1.1.7`, Briar needed a deterministic files system
+  to work around an [Android build system bug](https://issuetracker.google.com/issues/110237303)
+  which broke reproducibility.
+  An [old version of briar-reproducer](https://code.briarproject.org/briar/briar-reproducer/tags/pre-1.1.7)
+  can be used to verify these releases.
