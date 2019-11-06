@@ -1,4 +1,4 @@
-FROM debian:stretch
+FROM debian:buster
 
 ENV LANG=C.UTF-8
 ENV DEBIAN_FRONTEND=noninteractive

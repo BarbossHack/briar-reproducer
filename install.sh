@@ -2,6 +2,9 @@
 set -e
 set -x
 
+# allow OpenJDK 8 to be installed from the oldstable repo
+echo 'deb http://deb.debian.org/debian/ stretch main' >> /etc/apt/sources.list
+
 # update package sources
 apt-get update
 apt-get -y upgrade
