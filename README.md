@@ -90,6 +90,8 @@ You can find a list of tags in Briar's
 The `SYS_ADMIN` capability and the `fuse` device are required,
 so the container can build the app inside a `disorderfs` which shuffles the filesystem.
 
+If the build fails with `fuse: mount failed: Permission denied`, you may need to add the argument `--security-opt apparmor:unconfined` to the Docker command.
+
 ## Historical Changes
 
 * Before version `1.1.7`, Briar needed a deterministic files system
