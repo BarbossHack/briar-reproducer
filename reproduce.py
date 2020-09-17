@@ -1,15 +1,22 @@
 #!/usr/bin/env python3
 
+import atexit
 import os
 import sys
 from subprocess import call, check_call, check_output
+from verify_apk import verify_apk
+from verify_jar import verify_jar
+from utils import fail
 
 REPO_DIR = "briar"
-REFERENCE_URL = 'https://briarproject.org/apk/briar-%s.apk'
-GRADLE_TASK = "briar-android:assembleRelease"
+REFERENCE_APK_URL = 'https://briarproject.org/apk/briar-%s.apk'
+REFERENCE_JAR_URL = 'https://briarproject.org/jar/briar-headless-%s.jar'
+GRADLE_APK_TASK = "briar-android:assembleRelease"
+GRADLE_JAR_TASK = "briar-headless:assemble"
 APK_PATH = "briar-android/build/outputs/apk/official/release/" + \
            "briar-android-official-release-unsigned.apk"
 OLD_APK_PATH = "briar-android/build/outputs/apk/release/briar-android-release-unsigned.apk"
+JAR_PATH= "briar-headless/build/libs/briar-headless.jar"
 BUILD_DIR = "briar-build"
 
 
@@ -21,27 +28,38 @@ def main():
     # clone/reset repo and checkout tag
     tag = prepare_repo(tag)
 
-    # download reference binary (before building to detect missing file early on)
+    # download reference binaries (before building to detect missing file early on)
     version = tag.split('-')[1]
-    url = REFERENCE_URL % version
+    apk_url = REFERENCE_APK_URL % version
     reference_apk = "briar-%s.apk" % version
-    check_call(['wget', '--no-verbose', url, '-O', reference_apk])
+    check_call(['wget', '--no-verbose', apk_url, '-O', reference_apk])
+
+    jar_url = REFERENCE_JAR_URL % version
+    reference_jar = "briar-headless-%s.jar" % version
+    if version >= "1.2.10":
+        check_call(['wget', '--no-verbose', jar_url, '-O', reference_jar])
 
     # use non-deterministic file system for building the app to detect issues
     if not os.path.exists(BUILD_DIR):
         os.makedirs(BUILD_DIR)
     check_call(['disorderfs', '--shuffle-dirents=yes', REPO_DIR, BUILD_DIR])
+    atexit.register(unmount)
 
     # build the app
-    check_call(["./gradlew", "--no-daemon", GRADLE_TASK], cwd=BUILD_DIR)
+    check_call(["./gradlew", "--no-daemon", GRADLE_APK_TASK, GRADLE_JAR_TASK], cwd=BUILD_DIR)
 
     # check if both APKs match
     apk = os.path.join(BUILD_DIR, APK_PATH if version >= "1.1.0" else OLD_APK_PATH)
-    if call(['./verify-apk.py', reference_apk, apk]) == 0:
-        print("Version '%s' was built reproducible! :)" % tag)
-        sys.exit(0)
-    else:
+    if not verify_apk(reference_apk, apk):
         sys.exit(1)
+
+    # check if both jars match
+    if version >= "1.2.10":
+        jar = os.path.join(BUILD_DIR, JAR_PATH)
+        if not verify_jar(reference_jar, jar):
+            sys.exit(1)
+
+    print("Version '%s' was built reproducible! :)" % tag)
 
 
 def prepare_repo(tag):
@@ -76,9 +94,8 @@ def repo_call(command):
     check_call(command, cwd=REPO_DIR)
 
 
-def fail(msg=""):
-    sys.stderr.write(msg + "\n")
-    sys.exit(1)
+def unmount():
+    call(['fusermount', '-u', BUILD_DIR])
 
 
 if __name__ == "__main__":
