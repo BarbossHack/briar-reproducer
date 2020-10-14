@@ -8,4 +8,5 @@ apt-get install -y --no-install-recommends \
 	fuse \
 	disorderfs \
 	unzip \
-	wget
+	wget \
+        binutils-multiarch
