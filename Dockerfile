@@ -9,8 +9,7 @@ WORKDIR /opt/briar-reproducer
 
 # add required files to WORKDIR
 ADD install*.sh ./
-ADD verify-apk.py ./
-ADD reproduce.py ./
+ADD *.py ./
 
 RUN ./install.sh
 
