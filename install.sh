@@ -17,6 +17,7 @@ echo "path-exclude=/usr/share/doc/*" >> /etc/dpkg/dpkg.cfg.d/01_nodoc
 # install dependencies
 ./install-dependencies.sh
 ./install-dependencies-android.sh
+./install-dependencies-debian.sh
 ./install-dependencies-verification.sh
 
 # clean up for smaller image size
