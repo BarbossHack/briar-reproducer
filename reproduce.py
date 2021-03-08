@@ -50,10 +50,18 @@ def main():
     check_call(['wget', '--no-verbose', apk_url, '-O', reference_apk])
 
     reference_jars = list()
-    for flavour in JAR_FLAVOURS:
-        suffix = flavour['file'] + "-" + version
-        jar_url = REFERENCE_JAR_URL % suffix
-        reference_jars.append("briar-headless-%s.jar" % suffix)
+    if version >= "1.2.17":
+        for flavour in JAR_FLAVOURS:
+            suffix = flavour['file'] + "-" + version
+            jar_url = REFERENCE_JAR_URL % suffix
+            reference_jar = "briar-headless-%s.jar" % suffix
+            reference_jars.append(reference_jar)
+            if version >= "1.2.10":
+                check_call(['wget', '--no-verbose', jar_url, '-O', reference_jar])
+    else:
+        jar_url = REFERENCE_JAR_URL % version
+        reference_jar = "briar-headless-%s.jar" % version
+        reference_jars.append(reference_jar)
         if version >= "1.2.10":
             check_call(['wget', '--no-verbose', jar_url, '-O', reference_jar])
 
@@ -64,12 +72,14 @@ def main():
     atexit.register(unmount)
 
     # build the app
-    check_call(["./gradlew", "--no-daemon", GRADLE_APK_TASK], cwd=BUILD_DIR)
-
-    # build the jars
-    for flavour in JAR_FLAVOURS:
-        task = GRADLE_JAR_TASK % flavour["task"]
-        check_call(["./gradlew", "--no-daemon", GRADLE_JAR_TASK], cwd=BUILD_DIR)
+    if version >= "1.2.17":
+        tasks = list()
+        for flavour in JAR_FLAVOURS:
+            tasks.append(GRADLE_JAR_TASK % flavour["task"])
+        check_call(["./gradlew", "--no-daemon", GRADLE_APK_TASK, *tasks], cwd=BUILD_DIR)
+    else:
+        gradle_jar_task = "briar-headless:assemble"
+        check_call(["./gradlew", "--no-daemon", GRADLE_APK_TASK, gradle_jar_task], cwd=BUILD_DIR)
 
     # check if both APKs match
     apk = os.path.join(BUILD_DIR, APK_PATH if version >= "1.1.0" else OLD_APK_PATH)
@@ -78,10 +88,15 @@ def main():
 
     # check if jars match pairwise
     if version >= "1.2.10":
-        for i in range(len(JAR_FLAVOURS)):
-            flavour = JAR_FLAVOURS[i]
-            jar = os.path.join(BUILD_DIR, JAR_PATH % flavour["file"])
-            if not verify_jar(reference_jars[i], jar):
+        if version >= "1.2.17":
+            for i in range(len(JAR_FLAVOURS)):
+                flavour = JAR_FLAVOURS[i]
+                jar = os.path.join(BUILD_DIR, JAR_PATH % flavour["file"])
+                if not verify_jar(reference_jars[i], jar):
+                    sys.exit(1)
+        else:
+            jar = os.path.join(BUILD_DIR, "briar-headless/build/libs/briar-headless.jar")
+            if not verify_jar(reference_jars[0], jar):
                 sys.exit(1)
 
     print("Version '%s' was built reproducible! :)" % tag)
