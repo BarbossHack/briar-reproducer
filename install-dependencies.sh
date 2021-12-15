@@ -4,8 +4,9 @@ set -x
 
 apt-get install -y --no-install-recommends \
 	git \
-	openjdk-8-jdk-headless \
+	default-jdk-headless \
 	fuse \
 	disorderfs \
 	unzip \
+	curl \
 	wget
