@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
 
 import hashlib
+import json
 import sys
+
+
+def get_app_info(app_name):
+    with open('apps.json', 'r') as f:
+        return json.load(f)[app_name]
 
 
 def calc_hash(filename, block_size=65536):
@@ -15,4 +21,3 @@ def calc_hash(filename, block_size=65536):
 def fail(msg=""):
     sys.stderr.write(msg + "\n")
     sys.exit(1)
-

@@ -103,3 +103,5 @@ If the build fails with `fuse: mount failed: Permission denied`, you may need to
   which broke reproducibility.
   An [old version of briar-reproducer](https://code.briarproject.org/briar/briar-reproducer/tags/pre-1.1.7)
   can be used to verify these releases.
+* Before version `1.1.0`, the path to the APK (`gradle_apk_path` in `apps.json`) was
+  `briar-android/build/outputs/apk/release/briar-android-release-unsigned.apk`

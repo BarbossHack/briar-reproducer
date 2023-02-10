@@ -1,0 +1,18 @@
+{
+  "briar": {
+    "repo_url": "https://code.briarproject.org/briar/briar.git",
+    "repo_default_branch": "master",
+    "reference_url": "https://briarproject.org/apk/briar-%s.apk",
+    "reference_apk": "briar-%s.apk",
+    "gradle_task": "briar-android:assembleRelease",
+    "gradle_apk_path": "briar-android/build/outputs/apk/official/release/briar-android-official-release-unsigned.apk"
+  },
+  "briar-mailbox": {
+    "repo_url": "https://code.briarproject.org/briar/briar-mailbox.git",
+    "repo_default_branch": "main",
+    "reference_url": "https://briarproject.org/apk/mailbox-%s.apk",
+    "reference_apk": "mailbox-%s.apk",
+    "gradle_task": "mailbox-android:assembleRelease",
+    "gradle_apk_path": "mailbox-android/build/outputs/apk/release/mailbox-android-release-unsigned.apk"
+  }
+}

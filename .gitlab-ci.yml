@@ -25,13 +25,17 @@ build:
   except:
     - triggers
 
-test_success:
+test_briar_success:
   stage: test
   script:
-  # Consider adding the cap and the device directly to the CI config
-  # https://docs.gitlab.com/runner/configuration/advanced-configuration.html#the-runners-docker-section
-    # TODO replace alpha-1.4.3 with release version
-    - docker run --cap-add SYS_ADMIN --device /dev/fuse ${TEST_IMAGE} ./reproduce.py alpha-1.4.3
+    - docker run --cap-add SYS_ADMIN --device /dev/fuse ${TEST_IMAGE} ./reproduce.py briar release-1.4.20
+  except:
+    - triggers
+
+test_mailbox_success:
+  stage: test
+  script:
+    - docker run --cap-add SYS_ADMIN --device /dev/fuse ${TEST_IMAGE} ./reproduce.py briar-mailbox alpha-1.0.2
   except:
     - triggers
 
@@ -57,6 +61,8 @@ release:
 check:
   stage: check
   script:
+    # TODO update RELEASE_TAG in briar and mailbox repo to include app name prefix: "briar $tag"
+    # https://code.briarproject.org/briar/briar/-/blob/4253bbaaf5b63e90d74a54df3c15cf6c53e555d4/.gitlab-ci.yml#L86
     - docker run --cap-add SYS_ADMIN --device /dev/fuse ${RELEASE_IMAGE} ./reproduce.py ${RELEASE_TAG}
     - docker tag ${RELEASE_IMAGE} ${TAG_IMAGE}
     - docker push ${TAG_IMAGE}
