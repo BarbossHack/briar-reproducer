@@ -12,7 +12,7 @@ stages:
 variables:
   TEST_IMAGE: briar/reproducer:${CI_BUILD_REF_NAME}
   RELEASE_IMAGE: briar/reproducer:latest
-  TAG_IMAGE: briar/reproducer:${RELEASE_TAG}
+  TAG_IMAGE: briar/reproducer:${APP}-${RELEASE_TAG}
 
 before_script:
   - echo ${DOCKER_HUB_PASS} | docker login -u ${DOCKER_HUB_USER} --password-stdin
@@ -63,7 +63,7 @@ check:
   script:
     # TODO update RELEASE_TAG in briar and mailbox repo to include app name prefix: "briar $tag"
     # https://code.briarproject.org/briar/briar/-/blob/4253bbaaf5b63e90d74a54df3c15cf6c53e555d4/.gitlab-ci.yml#L86
-    - docker run --cap-add SYS_ADMIN --device /dev/fuse ${RELEASE_IMAGE} ./reproduce.py ${RELEASE_TAG}
+    - docker run --cap-add SYS_ADMIN --device /dev/fuse ${RELEASE_IMAGE} ./reproduce.py ${APP} ${RELEASE_TAG}
     - docker tag ${RELEASE_IMAGE} ${TAG_IMAGE}
     - docker push ${TAG_IMAGE}
   only:
