@@ -4,4 +4,5 @@ set -x
 
 apt-get install -y --no-install-recommends \
 	diffoscope \
+	apksigner \
 	apktool
