@@ -12,6 +12,10 @@ EOF
 # ignore expired package releases (they expire too fast)
 echo 'Acquire::Check-Valid-Until "0";' >> /etc/apt/apt.conf.d/10-ignore-expiry
 
+# increase number of retries (default is 3), as connections to
+# snapshot.debian.org often fail
+echo 'Acquire::Retries "5";' >> /etc/apt/apt.conf.d/80-retries
+
 # do not install documentation to keep image small
 echo "path-exclude=/usr/share/locale/*" >> /etc/dpkg/dpkg.cfg.d/01_nodoc
 echo "path-exclude=/usr/share/man/*" >> /etc/dpkg/dpkg.cfg.d/01_nodoc
