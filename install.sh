@@ -3,7 +3,7 @@ set -e
 set -x
 
 # use snapshot repos for deterministic package versions
-DATE="20220208T000000Z"
+DATE="20230814T000000Z"
 cat << EOF > /etc/apt/sources.list
 deb http://snapshot.debian.org/archive/debian/${DATE}/ bullseye main
 deb http://snapshot.debian.org/archive/debian-security/${DATE}/ bullseye-security main
@@ -11,6 +11,10 @@ EOF
 
 # ignore expired package releases (they expire too fast)
 echo 'Acquire::Check-Valid-Until "0";' >> /etc/apt/apt.conf.d/10-ignore-expiry
+
+# increase number of retries (default is 3), as connections to
+# snapshot.debian.org often fail
+echo 'Acquire::Retries "5";' >> /etc/apt/apt.conf.d/80-retries
 
 # do not install documentation to keep image small
 echo "path-exclude=/usr/share/locale/*" >> /etc/dpkg/dpkg.cfg.d/01_nodoc
