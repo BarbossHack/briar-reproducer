@@ -4,7 +4,7 @@ set -x
 
 apt-get install -y --no-install-recommends \
 	git \
-	default-jdk-headless \
+	openjdk-17-jdk-headless \
 	fuse \
 	disorderfs \
 	unzip \

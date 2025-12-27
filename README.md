@@ -79,7 +79,7 @@ Therefore, please make sure that `fuse` is installed on your host system.
 
 To verify a specific version of Briar, run
 
-    docker run --cap-add SYS_ADMIN --device /dev/fuse briar/reproducer:latest ./reproduce.py [tag]
+    docker run --cap-add SYS_ADMIN --device /dev/fuse briar/reproducer:latest ./reproduce.py briar [tag]
 
 Where `[tag]` is the git tag (source code snapshot) that identifies the version
 you want to test, for example `release-1.0.1`.
