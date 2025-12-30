@@ -3,10 +3,10 @@ set -e
 set -x
 
 # use snapshot repos for deterministic package versions
-DATE="20230814T000000Z"
+DATE="20251227T083922Z"
 cat << EOF > /etc/apt/sources.list
-deb http://snapshot.debian.org/archive/debian/${DATE}/ bullseye main
-deb http://snapshot.debian.org/archive/debian-security/${DATE}/ bullseye-security main
+deb http://snapshot.debian.org/archive/debian/${DATE}/ bookworm main
+deb http://snapshot.debian.org/archive/debian-security/${DATE}/ bookworm-security main
 EOF
 
 # ignore expired package releases (they expire too fast)
